@@ -1,0 +1,6 @@
+{
+  "type": "procedural-enemy-and-boss-sprites",
+  "generator": "js/systems/SpriteFactory.js",
+  "entities": ["Crawler", "Floater", "Phase Wraith", "Sentinel", "The Null King"]
+}
+

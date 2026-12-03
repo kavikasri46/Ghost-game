@@ -1,0 +1,6 @@
+{
+  "type": "procedural-parallax-backgrounds",
+  "generator": "js/systems/BackgroundFactory.js",
+  "worlds": ["Awakening Forest", "Crystal Caverns", "Inferno Realm", "Shadow Dimension", "Final Dimension"]
+}
+

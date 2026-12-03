@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PHASE PLATFORM – THE LOST DIMENSIONS</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <main id="game-stage" aria-label="Game Viewport">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+      <div id="ui-layer" aria-live="polite"></div>
+      <div id="hud-layer" class="hidden"></div>
+      <div id="touch-controls" class="hidden" aria-label="Touch Controls">
+        <div class="touch-cluster touch-left">
+          <button type="button" class="touch-btn touch-dir" data-action="left" aria-label="Move Left">&#9664;</button>
+          <button type="button" class="touch-btn touch-dir" data-action="right" aria-label="Move Right">&#9654;</button>
+        </div>
+        <div class="touch-cluster touch-top">
+          <button type="button" class="touch-btn touch-pause" data-action="pause" aria-label="Pause">&#10074;&#10074;</button>
+        </div>
+        <div class="touch-cluster touch-right">
+          <button type="button" class="touch-btn touch-interact" data-action="interact" aria-label="Interact">F</button>
+          <button type="button" class="touch-btn touch-switch" data-action="switch" aria-label="Switch Dimension">E</button>
+          <button type="button" class="touch-btn touch-dash" data-action="dash" aria-label="Phase Dash">DASH</button>
+          <button type="button" class="touch-btn touch-jump" data-action="jump" aria-label="Jump">JUMP</button>
+        </div>
+      </div>
+    </main>
+
+    <div id="error-screen" class="hidden" role="alert">
+      <div class="error-card">
+        <h1>Unable to Launch PHASE PLATFORM</h1>
+        <p id="error-message">
+          This game uses JavaScript ES Modules and must be served over HTTP (not <code>file://</code>).
+        </p>
+        <pre class="error-code">npm start</pre>
+        <p class="error-hint">Then open <code>http://127.0.0.1:3000</code> in Chrome, Edge, or Firefox.</p>
+      </div>
+    </div>
+
+    <noscript>
+      <div id="error-screen" role="alert">
+        <div class="error-card">
+          <h1>JavaScript Required</h1>
+          <p>Please enable JavaScript in your browser to play PHASE PLATFORM – THE LOST DIMENSIONS.</p>
+        </div>
+      </div>
+    </noscript>
+  </div>
+
+  <script>
+    (function () {
+      var errorScreen = document.getElementById('error-screen');
+      var errorMsg = document.getElementById('error-message');
+      if (window.location.protocol === 'file:') {
+        errorScreen.classList.remove('hidden');
+        errorMsg.textContent = 'Running via file:// blocks ES Modules. Please start the local Node.js server with "npm start" and open http://127.0.0.1:3000.';
+        return;
+      }
+      window.__PHASE_BOOT_TIMEOUT__ = window.setTimeout(function () {
+        if (!window.__PHASE_PLATFORM_READY__) {
+          errorScreen.classList.remove('hidden');
+          errorMsg.textContent = 'The game engine failed to initialize in time. Check the browser console or ensure you are serving via "npm start".';
+        }
+      }, 4500);
+      window.addEventListener('error', function (e) {
+        if (!window.__PHASE_PLATFORM_READY__) {
+          errorScreen.classList.remove('hidden');
+          errorMsg.textContent = 'Startup error: ' + (e.message || 'Unknown error');
+        }
+      });
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
+

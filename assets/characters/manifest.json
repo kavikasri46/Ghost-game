@@ -1,0 +1,8 @@
+{
+  "type": "procedural-character-sprites",
+  "character": "Zyro - The Last Dimension Keeper",
+  "dimensions": { "width": 24, "height": 32 },
+  "generator": "js/systems/SpriteFactory.js",
+  "states": ["idle", "walk", "run", "jump", "fall", "land", "solidTransform", "ghostTransform", "dash", "damage", "death", "victory"]
+}
+

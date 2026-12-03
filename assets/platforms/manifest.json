@@ -1,0 +1,6 @@
+{
+  "type": "procedural-platform-tiles",
+  "generator": "js/systems/SpriteFactory.js",
+  "variants": ["normal", "ghost", "moving", "disappearing", "oneway", "crumbling", "bridge"]
+}
+

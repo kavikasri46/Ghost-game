@@ -1,0 +1,6 @@
+{
+  "type": "procedural-effects",
+  "generator": "js/systems/ParticleSystem.js",
+  "effects": ["phaseRing", "dashAfterimage", "crystalSparkle", "lavaHeat", "deathDissolve", "bossShockwave"]
+}
+

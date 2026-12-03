@@ -1,0 +1,20 @@
+{
+  "name": "phase-platform",
+  "version": "1.0.0",
+  "description": "PHASE PLATFORM – THE LOST DIMENSIONS: A 2D dimension-switching puzzle platformer built with HTML5 Canvas, Vanilla JS ES Modules, and Web Audio API.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run-tests.mjs"
+  },
+  "keywords": [
+    "2d-platformer",
+    "html5-canvas",
+    "es-modules",
+    "web-audio",
+    "game"
+  ],
+  "author": "KAVIKA SRI M",
+  "license": "MIT"
+}
+

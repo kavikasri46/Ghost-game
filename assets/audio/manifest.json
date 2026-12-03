@@ -1,0 +1,7 @@
+{
+  "type": "procedural-web-audio",
+  "generator": "js/systems/AudioManager.js",
+  "tracks": ["menu", "forest", "cavern", "inferno", "shadow", "final", "boss"],
+  "sfxCount": 20
+}
+
